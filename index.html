@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mines Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="control-group">
+                <label for="bet-amount">Bet Amount</label>
+                <div class="input-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="number" id="bet-amount" value="10.00" min="0.1" step="0.1">
+                </div>
+            </div>
+            <div class="control-group">
+                <label for="grid-size">Grid Size</label>
+                <select id="grid-size">
+                    <option value="3">3x3</option>
+                    <option value="4">4x4</option>
+                    <option value="5" selected>5x5</option>
+                    <option value="6">6x6</option>
+                    <option value="7">7x7</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="mines-count">Mines</label>
+                <input type="number" id="mines-count" value="3" min="1" max="24">
+            </div>
+            
+            <div class="game-info">
+                <div class="info-row">
+                    <span>Multiplier</span>
+                    <span id="current-multiplier" class="highlight">1.00x</span>
+                </div>
+                <div class="info-row">
+                    <span>Potential Profit</span>
+                    <span id="potential-profit" class="highlight profit">$0.00</span>
+                </div>
+            </div>
+
+            <button id="action-btn" class="btn btn-primary">Bet</button>
+
+            <div class="music-player">
+                <div style="font-size: 0.875rem; font-weight: 600; color: var(--text-muted); margin-bottom: 0.5rem;">Music Library</div>
+                <div class="music-controls">
+                    <button id="prev-btn" class="icon-btn">⏮</button>
+                    <button id="play-btn" class="icon-btn">▶</button>
+                    <button id="next-btn" class="icon-btn">⏭</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem;">
+                    <span style="font-size: 0.75rem;">🔈</span>
+                    <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5">
+                    <span style="font-size: 0.75rem;">🔊</span>
+                </div>
+                <input type="file" id="music-input" accept="audio/*" multiple style="display: none;">
+                <button class="btn btn-secondary" onclick="document.getElementById('music-input').click()" style="margin-top: 0.75rem;">Load Folder/Songs</button>
+                <div id="current-song" class="song-marquee">No song loaded</div>
+            </div>
+        </div>
+
+        <div class="game-board-container">
+            <div class="game-board" id="board">
+                <!-- 25 tiles will be injected by JS -->
+            </div>
+        </div>
+    </div>
+    
+    <div id="doom-overlay" class="hidden">
+        <button id="close-doom" class="btn btn-primary">CLOSE DOOM</button>
+        <iframe id="doom-frame" src=""></iframe>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
